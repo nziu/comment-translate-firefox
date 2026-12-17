@@ -1,0 +1,126 @@
+{
+  "name": "comment-translate-firefox",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.0.1",
+  "publisher": "nziu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nziu/comment-translate-firefox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nziu/comment-translate-firefox/issues"
+  },
+  "homepage": "https://github.com/nziu/comment-translate-firefox#readme",
+  "icon": "image/icon.png",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "translateSource",
+    "comment translate",
+    "firefox translations",
+    "offline",
+    "local",
+    "translation",
+    "注释",
+    "翻译",
+    "翻訳"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "%virtualWorkspacesDescription%"
+    }
+  },
+  "extensionDependencies": [
+    "intellsmi.comment-translate"
+  ],
+  "contributes": {
+    "translates": [
+      {
+        "translate": "firefox",
+        "title": "%translateTitle%"
+      }
+    ],
+    "configuration": {
+      "title": "%configurationTitle%",
+      "type": "object",
+      "properties": {
+        "firefoxTranslate.cacheDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%cacheDirDescription%"
+        },
+        "firefoxTranslate.recordsUrl": {
+          "type": "string",
+          "default": "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/translations-models-v2/records",
+          "markdownDescription": "%recordsUrlDescription%"
+        },
+        "firefoxTranslate.attachmentsBaseUrl": {
+          "type": "string",
+          "default": "https://firefox-settings-attachments.cdn.mozilla.net",
+          "markdownDescription": "%attachmentsBaseUrlDescription%"
+        },
+        "firefoxTranslate.idleUnloadMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "markdownDescription": "%idleUnloadMinutesDescription%"
+        },
+        "firefoxTranslate.downloadTimeoutSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 10,
+          "markdownDescription": "%downloadTimeoutSecondsDescription%"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "firefoxTranslate.clearCache",
+        "title": "%command.clearCache.title%"
+      },
+      {
+        "command": "firefoxTranslate.prefetchModel",
+        "title": "%command.prefetchModel.title%"
+      },
+      {
+        "command": "firefoxTranslate.showSupportedLanguages",
+        "title": "%command.showSupportedLanguages.title%"
+      },
+      {
+        "command": "firefoxTranslate.showLog",
+        "title": "%command.showLog.title%"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run clean && pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "lint": "eslint src scripts eslint.config.mjs",
+    "test": "pnpm run compile && pnpm run lint && node --test dist/test/language.test.js dist/test/text.test.js dist/test/records.test.js",
+    "test:integration": "node test/integration-translate.cjs",
+    "test:smoke": "node test/extension-smoke.cjs",
+    "package": "node scripts/package.mjs",
+    "vendor": "node scripts/vendor-fxtranslate.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^20.19.0",
+    "@types/vscode": "1.92.0",
+    "@vscode/vsce": "^4.1.1",
+    "comment-translate-manager": "^0.0.5",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
