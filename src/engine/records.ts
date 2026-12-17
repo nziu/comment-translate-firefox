@@ -54,7 +54,7 @@ export class NoRouteError extends Error {
     readonly trg: string,
     cause?: unknown,
   ) {
-    super(`Firefox Translations has no model or pivot route for ${src} → ${trg}.`, { cause });
+    super(`No local model or pivot route is available for ${src} → ${trg}.`, { cause });
   }
 }
 
@@ -233,7 +233,7 @@ export function planRouteFiles(records: readonly ModelRecord[], route: Route): R
       const srcVocab = pickRecord(records, "srcvocab", leg.from, leg.to);
       const trgVocab = pickRecord(records, "trgvocab", leg.from, leg.to);
       if (!srcVocab || !trgVocab) {
-        throw new Error(`Firefox Translations is missing vocabulary files for ${leg.from} → ${leg.to}.`);
+        throw new Error(`Missing vocabulary files for ${leg.from} → ${leg.to}.`);
       }
       result.push({ role: "srcVocab", record: srcVocab, pair });
       result.push({ role: "trgVocab", record: trgVocab, pair });

@@ -1,8 +1,8 @@
-# Firefox Translations for Comment Translate
+# Comment Translate Local (Firefox Models)
 
 [中文](README.zh-CN.md)
 
-A **local, offline** translation source for [Comment Translate](https://github.com/intellism/vscode-comment-translate), powered by Firefox Translations WebAssembly models.
+A **local, offline** translation source for [Comment Translate](https://github.com/intellism/vscode-comment-translate), powered by open-source Firefox Translations WebAssembly models.
 
 - **Local & private**: no API key, no account, and **no source text ever leaves your machine**.
 - **Offline after first download**: models (typically 20–80 MB compressed) are downloaded on demand per language pair and cached locally.
@@ -15,10 +15,10 @@ A **local, offline** translation source for [Comment Translate](https://github.c
 Requires desktop VS Code **1.92+** (Windows, macOS, or Linux; `vscode.dev` is not supported because of Node.js worker threads and WASM). [Comment Translate](https://marketplace.visualstudio.com/items?itemName=intellsmi.comment-translate) is installed automatically as a dependency.
 
 1. Open the Command Palette and run **Change translation source**.
-2. Select **Firefox Translations (local)**.
+2. Select **Local (Firefox Models)**.
 3. Hover over a comment or string; the first use of a language pair downloads the required model.
 
-You can also pre-download models with **Firefox Translations: Prefetch Model**.
+You can also pre-download models with **Comment Translate Local: Prefetch Model**.
 
 ## Settings
 
@@ -32,10 +32,10 @@ You can also pre-download models with **Firefox Translations: Prefetch Model**.
 
 ## Commands
 
-- **Firefox Translations: Prefetch Model** — download an `en → X` model in advance.
-- **Firefox Translations: Show Supported Languages** — browse supported target languages and optionally update `commentTranslate.targetLanguage`.
-- **Firefox Translations: Clear Model Cache** — delete cached models (clears the entire configured `cacheDir`).
-- **Firefox Translations: Show Log** — open the **Firefox Translations** output channel (logs downloads, routes, timings, and errors without source text).
+- **Comment Translate Local: Prefetch Model** — download an `en → X` model in advance.
+- **Comment Translate Local: Show Supported Languages** — browse supported target languages and optionally update `commentTranslate.targetLanguage`.
+- **Comment Translate Local: Clear Model Cache** — delete cached models (clears the entire configured `cacheDir`).
+- **Comment Translate Local: Show Log** — open the **Comment Translate Local** output channel (logs downloads, routes, timings, and errors without source text).
 
 ## Notes
 

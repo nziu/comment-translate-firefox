@@ -1,8 +1,8 @@
-# Firefox Translations for Comment Translate
+# Comment Translate Local (Firefox 模型)
 
 [English](README.md)
 
-给 [Comment Translate](https://github.com/intellism/vscode-comment-translate) 使用的**本地离线翻译源**，通过 WebAssembly 在本地运行 Firefox Translations 模型。
+给 [Comment Translate](https://github.com/intellism/vscode-comment-translate) 使用的**本地离线翻译源**，通过 WebAssembly 在本地运行开源的 Firefox Translations 模型。
 
 - **本地隐私**：无需 API Key、无需账号，**代码和注释不会上传到任何服务器**。
 - **首次下载后完全离线**：按语言对按需下载模型（压缩后通常 20–80 MB）并校验缓存到本地。
@@ -15,10 +15,10 @@
 要求桌面版 VS Code **1.92+**（Windows / macOS / Linux；不支持 `vscode.dev` 网页版）；安装本扩展时会自动安装依赖扩展 [Comment Translate](https://marketplace.visualstudio.com/items?itemName=intellsmi.comment-translate)。
 
 1. 打开命令面板，执行 **Change translation source**。
-2. 选择 **Firefox Translations (local)**。
+2. 选择 **本地离线 (Firefox 模型)**（英文界面为 **Local (Firefox Models)**）。
 3. 将鼠标悬停在注释或字符串上即可翻译（首次使用某语言对会自动下载对应模型）。
 
-也可以提前执行 **Firefox Translations: Prefetch Model** 预下载模型。
+也可以提前执行 **Comment Translate Local: 预取模型**（**Prefetch Model**）预下载模型。
 
 ## 设置
 
@@ -32,10 +32,10 @@
 
 ## 命令
 
-- **Firefox Translations: Prefetch Model** — 提前下载 `en → X` 模型。
-- **Firefox Translations: Show Supported Languages** — 查看支持的目标语言，并可直接写入 `commentTranslate.targetLanguage`。
-- **Firefox Translations: Clear Model Cache** — 删除已缓存的模型（若与 `fxtranslate` 共享目录会清空整个 `cacheDir`）。
-- **Firefox Translations: Show Log** — 打开 **Firefox Translations** 输出通道查看下载、路由与耗时日志（不记录原文）。
+- **Comment Translate Local: 预取模型**（`Prefetch Model`）— 提前下载 `en → X` 模型。
+- **Comment Translate Local: 查看支持的语言**（`Show Supported Languages`）— 查看支持的目标语言，并可直接写入 `commentTranslate.targetLanguage`。
+- **Comment Translate Local: 清除模型缓存**（`Clear Model Cache`）— 删除已缓存的模型（若与 `fxtranslate` 共享目录会清空整个 `cacheDir`）。
+- **Comment Translate Local: 查看日志**（`Show Log`）— 打开 **Comment Translate Local** 输出通道查看下载、路由与耗时日志（不记录原文）。
 
 ## 注意事项
 

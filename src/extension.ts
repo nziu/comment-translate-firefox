@@ -8,7 +8,7 @@ import { FirefoxTranslateProvider } from "./provider";
 let activeProvider: FirefoxTranslateProvider | undefined;
 
 export function activate(context: vscode.ExtensionContext) {
-  const output = vscode.window.createOutputChannel("Firefox Translations");
+  const output = vscode.window.createOutputChannel("Comment Translate Local");
   const provider = new FirefoxTranslateProvider(context, output);
   activeProvider = provider;
 
@@ -26,8 +26,8 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   output.appendLine(
-    `Firefox Translations activated. Model cache: ${provider.cacheDir}. ` +
-      `Select "Firefox Translations (local)" via Comment Translate's "Change translation source" command.`,
+    `Comment Translate Local activated. Model cache: ${provider.cacheDir}. ` +
+      `Select "Local (Firefox Models)" via Comment Translate's "Change translation source" command.`,
   );
 
   // Expose the plugin to Comment Translate.

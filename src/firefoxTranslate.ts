@@ -36,7 +36,7 @@ export class FirefoxTranslate implements ITranslate {
     if (!content && !options) {
       return "";
     }
-    return "[Firefox Translations](https://mozilla.github.io/translations/firefox-models/)";
+    return "[Firefox Translations Models](https://mozilla.github.io/translations/firefox-models/)";
   }
 
   isSupported(): boolean {

@@ -1,16 +1,16 @@
 {
-  "displayName": "Firefox Translations for Comment Translate",
+  "displayName": "Comment Translate Local (Firefox Models)",
   "description": "Local, offline translation source for Comment Translate, powered by Firefox Translations models and WASM inference.",
-  "translateTitle": "Firefox Translations (local)",
-  "configurationTitle": "Firefox Translations",
+  "translateTitle": "Local (Firefox Models)",
+  "configurationTitle": "Comment Translate Local (Firefox Models)",
   "cacheDirDescription": "Directory used to cache downloaded models. Leave empty to use the extension's global storage. The layout is compatible with the `fxtranslate` CLI, so this can point at `~/.cache/fxtranslate/models` to share models.",
   "recordsUrlDescription": "Firefox Translations model registry (Remote Settings). Change this to use a mirror in network-restricted environments.",
   "attachmentsBaseUrlDescription": "Base URL for Firefox model attachments. Change this to use a mirror.",
   "idleUnloadMinutesDescription": "Unload the translation engine and release its memory after this many minutes without a translation. Set to `0` to disable idle unloading.",
   "downloadTimeoutSecondsDescription": "Timeout for downloading a single model file.",
-  "command.clearCache.title": "Firefox Translations: Clear Model Cache",
-  "command.prefetchModel.title": "Firefox Translations: Prefetch Model",
-  "command.showSupportedLanguages.title": "Firefox Translations: Show Supported Languages",
-  "command.showLog.title": "Firefox Translations: Show Log",
+  "command.clearCache.title": "Comment Translate Local: Clear Model Cache",
+  "command.prefetchModel.title": "Comment Translate Local: Prefetch Model",
+  "command.showSupportedLanguages.title": "Comment Translate Local: Show Supported Languages",
+  "command.showLog.title": "Comment Translate Local: Show Log",
   "virtualWorkspacesDescription": "Firefox Translations runs local WASM inference in a Node.js worker thread and needs a desktop VS Code extension host. It is not available in virtual workspaces such as vscode.dev."
 }

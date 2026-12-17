@@ -114,7 +114,7 @@ export class FirefoxTranslateProvider implements vscode.Disposable {
 
   private async prepareRoute(source: string, target: string): Promise<ResolvedRoute> {
     if (this.disposed) {
-      throw new Error("The Firefox Translations extension has been disposed.");
+      throw new Error("The local translation extension has been disposed.");
     }
 
     const repository = this.ensureRepository();
@@ -124,9 +124,9 @@ export class FirefoxTranslateProvider implements vscode.Disposable {
     } catch (error) {
       if (error instanceof NoRouteError) {
         throw new Error(
-          `Firefox Translations does not support ${source} → ${target}. ` +
+          `Local translation does not support ${source} → ${target}. ` +
             `Set commentTranslate.sourceLanguage/targetLanguage explicitly, or run ` +
-            `"Firefox Translations: Show Supported Languages" to see the available targets.`,
+            `"Comment Translate Local: Show Supported Languages" to see the available targets.`,
           { cause: error },
         );
       }
@@ -152,7 +152,7 @@ export class FirefoxTranslateProvider implements vscode.Disposable {
     return vscode.window.withProgress(
       {
         location: vscode.ProgressLocation.Notification,
-        title: `Firefox Translations: ${plan.route.src} → ${plan.route.trg}`,
+        title: `Comment Translate Local: ${plan.route.src} → ${plan.route.trg}`,
         cancellable: true,
       },
       async (progress, token) => {

@@ -21,14 +21,14 @@ export function registerCommands(
       }
       const message = error instanceof Error ? error.message : String(error);
       output.appendLine(`[${new Date().toISOString()}] Error: ${message}`);
-      vscode.window.showErrorMessage(`Firefox Translations: ${message}`);
+      vscode.window.showErrorMessage(`Comment Translate Local: ${message}`);
     }
   };
 
   const clearCache = vscode.commands.registerCommand("firefoxTranslate.clearCache", () =>
     runCommand(async () => {
       const answer = await vscode.window.showWarningMessage(
-        "Delete all cached Firefox Translations models? " +
+        "Delete all cached translation models? " +
           "If firefoxTranslate.cacheDir points at a shared cache, all models in that directory are removed.",
         { modal: true },
         "Delete",
@@ -38,7 +38,7 @@ export function registerCommands(
       }
       const bytes = await provider.clearCache();
       vscode.window.showInformationMessage(
-        `Firefox Translations: cleared ${formatBytes(bytes)} of cached models.`,
+        `Comment Translate Local: cleared ${formatBytes(bytes)} of cached models.`,
       );
     }),
   );
@@ -83,7 +83,7 @@ export function registerCommands(
         }));
 
         const picked = await vscode.window.showQuickPick(items, {
-          placeHolder: `${languages.targets.length} target languages supported by Firefox Translations`,
+          placeHolder: `${languages.targets.length} target languages supported by local translation models`,
           matchOnDescription: true,
         });
         if (!picked) {

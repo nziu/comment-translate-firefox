@@ -1,16 +1,16 @@
 {
-  "displayName": "Firefox Translations for Comment Translate",
+  "displayName": "Comment Translate Local (Firefox 模型)",
   "description": "Comment Translate 的本地离线翻译源，通过 Firefox Translations 模型和 WASM 推理运行。",
-  "translateTitle": "Firefox Translations (本地)",
-  "configurationTitle": "Firefox Translations",
+  "translateTitle": "本地离线 (Firefox 模型)",
+  "configurationTitle": "Comment Translate Local (Firefox 模型)",
   "cacheDirDescription": "用于缓存已下载模型的目录。留空则使用扩展的全局存储目录。目录结构与 `fxtranslate` CLI 兼容，可指向 `~/.cache/fxtranslate/models` 以共享模型。",
   "recordsUrlDescription": "Firefox Translations 模型索引地址（Remote Settings）。网络受限时可改为镜像地址。",
   "attachmentsBaseUrlDescription": "Firefox 模型附件的下载地址前缀。可改为镜像地址。",
   "idleUnloadMinutesDescription": "在多少分钟没有翻译后卸载翻译引擎并释放内存。设为 `0` 禁用空闲卸载。",
   "downloadTimeoutSecondsDescription": "下载单个模型文件的超时时间（秒）。",
-  "command.clearCache.title": "Firefox Translations: 清除模型缓存",
-  "command.prefetchModel.title": "Firefox Translations: 预取模型",
-  "command.showSupportedLanguages.title": "Firefox Translations: 查看支持的语言",
-  "command.showLog.title": "Firefox Translations: 查看日志",
+  "command.clearCache.title": "Comment Translate Local: 清除模型缓存",
+  "command.prefetchModel.title": "Comment Translate Local: 预取模型",
+  "command.showSupportedLanguages.title": "Comment Translate Local: 查看支持的语言",
+  "command.showLog.title": "Comment Translate Local: 查看日志",
   "virtualWorkspacesDescription": "Firefox Translations 在 Node.js Worker 线程中执行本地 WASM 推理，需要桌面版 VS Code 扩展宿主，因此不支持 vscode.dev 等虚拟工作区。"
 }

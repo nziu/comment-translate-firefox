@@ -117,7 +117,7 @@ export class EngineClient {
 
   private ensureWorker(): Worker {
     if (this.disposed) {
-      throw new Error("The Firefox Translations engine has been disposed.");
+      throw new Error("The local translation engine has been disposed.");
     }
     if (this.worker) {
       return this.worker;
@@ -141,7 +141,7 @@ export class EngineClient {
       this.loadedKey = undefined;
       if (code !== 0 && !this.disposed) {
         this.log(`Worker exited with code ${code}.`);
-        this.rejectAll(new Error(`Firefox Translations worker exited with code ${code}.`));
+        this.rejectAll(new Error(`Local translation worker exited with code ${code}.`));
       }
     });
 
